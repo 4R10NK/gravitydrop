@@ -46,10 +46,17 @@ export default {
           '70%': { opacity: '1', transform: 'scale(1.06)' },
           '100%': { opacity: '1', transform: 'scale(1)' },
         },
+        // Blocken i startsidans bakgrund: faller från strax ovanför skärmen till strax under.
+        'block-drift': {
+          from: { transform: 'translateY(-15vh)' },
+          to: { transform: 'translateY(115vh)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 0.6s ease-out both',
         'pop-in': 'pop-in 0.4s ease-out both',
+        // Längden sätts per block i BlockBackground.jsx (animationDuration), 60s är bara standard.
+        'block-drift': 'block-drift 60s linear infinite',
       },
     },
   },

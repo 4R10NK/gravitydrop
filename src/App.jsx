@@ -1,17 +1,24 @@
-// Tillfällig startskärm (fas 0). Visar bara att Vite, React och Tailwind fungerar
-// och att färgtemat är rätt. Ersätts av Home och en router i fas 2.
-const PREVIEW = ['bg-terracotta', 'bg-sage', 'bg-ocean', 'bg-mustard', 'bg-plum', 'stone-pattern']
+// Appens "router": vilken skärm som visas för vilken adress (kopierat från Echo Path).
+// HashRouter (adresser som #/levels) fungerar utan serverinställningar: i webbläsaren,
+// på Netlify och senare i Capacitor appen.
+// Alla skärmar utom Home är platshållare tills de byggs (fas 2b, 3 och 4).
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import Home from '@/pages/Home.jsx'
+import Placeholder from '@/pages/Placeholder.jsx'
 
 export default function App() {
   return (
-    <main className="safe-area flex min-h-full flex-col items-center justify-center gap-6 px-6 text-center">
-      <div className="grid grid-cols-3 gap-gap rounded-block bg-board p-2" aria-hidden="true">
-        {PREVIEW.map((cls) => (
-          <div key={cls} className={`h-10 w-10 rounded-block shadow-block ${cls}`} />
-        ))}
-      </div>
-      <h1 className="font-heading text-4xl font-bold text-text">Gravity Drop</h1>
-      <p className="max-w-xs text-muted">Fas 0 klar. Spelet byggs i nästa fas.</p>
-    </main>
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/levels" element={<Placeholder title="Levels" />} />
+        <Route path="/game/:levelId" element={<Placeholder title="Level" />} />
+        <Route path="/endless" element={<Placeholder title="Endless" />} />
+        <Route path="/daily" element={<Placeholder title="Daily Challenge" />} />
+        <Route path="/settings" element={<Placeholder title="Settings" />} />
+        {/* Okänd adress: skicka tillbaka till startsidan. */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </HashRouter>
   )
 }

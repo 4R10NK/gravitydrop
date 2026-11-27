@@ -6,6 +6,15 @@
     <meta name="theme-color" content="#F4EFE6" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23E6DDCF'/%3E%3Crect x='2' y='9' width='5' height='5' rx='1.5' fill='%23D9734E'/%3E%3Crect x='9' y='9' width='5' height='5' rx='1.5' fill='%237FA77A'/%3E%3Crect x='9' y='2' width='5' height='5' rx='1.5' fill='%234E7FA8'/%3E%3C/svg%3E" />
     <title>Gravity Drop</title>
+    <!-- PWA: namn, ikon och helskärm när spelet läggs på hemskärmen.
+         Ikonfilerna (icon-192.png m.fl.) läggs i public/ av Claude i Cowork. -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- "default" = mörk text i statusraden, passar det ljusa temat -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Gravity Drop" />
   </head>
   <body>
     <div id="root"></div>

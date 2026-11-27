@@ -59,13 +59,16 @@ Utvecklare: Arion, nybörjare inom apputveckling. Tredje spelet efter ColorFlood
 | `docs/spec.md` | Hela specen: regler, algoritmer, nivåer, hjälp, lägen, stil, tester |
 | `src/lib/` | Spellogik utan React (fas 1) |
 | `src/data/levels.json` | 300 nivåer, skapas av skriptet (fas 3a) |
-| `public/` | PWA: manifest, service worker, ikoner (fas 2) |
+| `src/lib/progress.js` | Låsregler för nivåer och kapitel (finns BARA här) |
+| `src/lib/gameStorage.js` | Sparning i localStorage, alla nycklar `gravitydrop:` |
+| `public/` | PWA: manifest, service worker, ikoner. `assets/icon-1024.png` är originalet till App Store |
 | `tests/` | Vitest |
 
 ## Status
 - Fas 0 klar: tomt skal, färgtema, denna fil, spec.
 - Fas 1 klar: spelkärnan i `src/lib/` (rng, board, rotate, gravity, groups, move, solver, difficulty, generator) med tester. `fromRows` i board.js bygger testbräden. Lösaren kontrolleras mot brute force.
-- Fas 2 (nästa): skalet från ColorFlood/Echo Path (router, gameStorage, UI komponenter, Home, PWA, annonser och köp mock, Settings).
+- Fas 2a klar: router (HashRouter), `progress.js` (låsregler, 24 av 30), `gameStorage.js` (pågående nivå = lista av drag + helpMode, brädet räknas fram igen), Button/Toggle/Overlay, Home med BlockBackground, PWA och ikoner (`assets/icon-1024.png` är originalet, `assets/icon.svg` källan).
+- Fas 2b (nästa): annonser och köp (mock), Settings.
 - Fas 3a: nivåer och LevelSelect. Fas 3b: GameScreen med animationer. Fas 3c: hjälp och annonser i spelet. Fas 4: Endless och Daily. Fas 5: speltest. Fas 6: Capacitor och annonser. Fas 7: ljud.
 
 ## Kommandon
