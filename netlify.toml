@@ -1,0 +1,10 @@
+# Inställningar för Netlify (gratis hosting). Netlify läser filen själv när repot kopplas in.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Service workern får aldrig cachas av webbläsaren, annars kan en gammal version leva kvar.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
