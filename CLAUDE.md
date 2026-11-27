@@ -64,8 +64,9 @@ Utvecklare: Arion, nybörjare inom apputveckling. Tredje spelet efter ColorFlood
 
 ## Status
 - Fas 0 klar: tomt skal, färgtema, denna fil, spec.
-- Fas 1 (nästa): spelkärnan i `src/lib/` (rng, board, rotate, gravity, groups, applyMove, solver, generator, difficulty) med tester.
-- Fas 2: skalet från ColorFlood. Fas 3a: nivåer och LevelSelect. Fas 3b: GameScreen med animationer. Fas 3c: hjälp och annonser i spelet. Fas 4: Endless och Daily. Fas 5: speltest. Fas 6: Capacitor och annonser. Fas 7: ljud.
+- Fas 1 klar: spelkärnan i `src/lib/` (rng, board, rotate, gravity, groups, move, solver, difficulty, generator) med tester. `fromRows` i board.js bygger testbräden. Lösaren kontrolleras mot brute force.
+- Fas 2 (nästa): skalet från ColorFlood/Echo Path (router, gameStorage, UI komponenter, Home, PWA, annonser och köp mock, Settings).
+- Fas 3a: nivåer och LevelSelect. Fas 3b: GameScreen med animationer. Fas 3c: hjälp och annonser i spelet. Fas 4: Endless och Daily. Fas 5: speltest. Fas 6: Capacitor och annonser. Fas 7: ljud.
 
 ## Kommandon
 `npm run dev` · `npm test` · `npm run lint` · `npm run build`
